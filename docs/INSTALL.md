@@ -67,7 +67,7 @@ telnet either, see [RECOVERY.md](RECOVERY.md).
 ## 4. First login
 
 ```sh
-ssh root@<nas-ip>        # password: mycloud -- you are asked to change it immediately
+ssh root@<nas-ip>        # use the unique initial root password supplied to the image builder; change it immediately
 ```
 
 Then, in whatever order:
@@ -82,8 +82,7 @@ Then, in whatever order:
 - SMART: `smartd` runs a short self-test daily at 12:00 and a long one on Sundays at 09:00 (local time);
   warnings land in `/srv/data/.nas-status/smartd-alerts.log` and on the status page.
 - Samba: the share `shares` is `/srv/data/shares` (the stock layout, so your old `Public` etc. are in it):
-  `\\<nas-ip>\shares` on Windows, `smb://<nas-ip>/shares` on macOS/Linux. User `nas`, password `mycloud`:
-  change it at once with `smbpasswd nas`. Windows finds the box under Network through wsdd2 (NetBIOS is off).
+  `\\<nas-ip>\shares` on Windows, `smb://<nas-ip>/shares` on macOS/Linux. User `nas`, using the unique Samba password supplied to the image builder. Rotate it immediately with `smbpasswd nas`. Windows finds the box under Network through wsdd2 (NetBIOS is off).
   Expect 20 to 30 MB/s; see the README for why the CPU is the limit.
 
 ## Optional: Btrfs on the data partition
