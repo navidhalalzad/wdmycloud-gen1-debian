@@ -34,7 +34,7 @@ dd if=boot-install.scr of=/dev/sda7 bs=1M conv=fsync 2>/dev/null; cmp -n "$(stat
 sync
 trap - ERR
 echo "== done. Rebooting into the installer; the box is back on the network as Debian in about 5 minutes."
-echo "   Then: ssh root@<ip>  (password: mycloud, you will be asked to change it)."
-echo "   Samba: \\\\<ip>\\shares, user nas / mycloud (change it with: smbpasswd nas)."
+echo "   Then: ssh root@<ip>  (use the unique initial root password supplied at build time; you must change it)."
+echo "   Samba: \\\\<ip>\\shares, user nas (use the unique Samba password supplied at build time; rotate it with: smbpasswd nas)."
 sleep 3
 reboot
