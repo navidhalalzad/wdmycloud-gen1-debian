@@ -34,7 +34,7 @@ See: https://github.com/navidhalalzad/wdmycloud-gen1-debian13-hardware-validatio
 
 The one-shot installer and initramfs path was exercised on the reference device: Debian 13 was installed and booted, while the data partition remained intact. The first boot exposed an SSH host-key ordering defect; SSH was repaired manually and normal login was then validated. This is real end-to-end installation evidence for the tested revision, but it does not prove that a fresh image rebuilt with the SSH correction will pass first-boot and reboot regression tests. Nor does it validate every future artifact generated from the current repository revision.
 
-## Open Pull Requests and Required Work
+## Integration Work and Required Validation
 
 ### SSH first-boot host-key ordering
 
@@ -44,13 +44,11 @@ The change ensures host keys are generated before sshd configuration validation.
 
 ### Unique image credentials
 
-Security remediation: https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1
+Security remediation merged: https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1
 
-The non-destructive credential-input regression checks have passed in an isolated test copy: shell syntax, missing-credential rejection, newline rejection and rootfs-only Docker environment forwarding. A clean image build, generated-image credential inspection and fresh-target installation test are still pending. See the security PR for current test evidence.
+The shared default root and Samba passwords have been removed from the main branch. The build now requires unique build-supplied `ROOTPW` and `SMBPW` values and forwards them only to the rootfs build container. Non-destructive regression tests cover missing values, newline/carriage-return rejection and environment forwarding; they passed in an isolated test copy.
 
-The current default branch must be treated as containing a shared credential-provisioning weakness until the remediation is reviewed, tested and merged. Do not distribute or deploy images from the unremediated default branch on an untrusted or production network.
-
-The remediation requires unique build-supplied root and Samba credentials. A clean full build and a fresh-image credential test are still required. Keep secrets out of Git, logs and release artifacts.
+Remaining validation: perform a clean rootfs/full release build using disposable credentials, inspect the generated image to verify the root and Samba credential state, then test first login and credential rotation on a separate test target. Do not treat the change as a production release gate pass until those checks succeed.
 
 ## Release Readiness Gates
 
