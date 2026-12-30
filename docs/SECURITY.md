@@ -11,6 +11,8 @@ https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1
 
 Until that change is reviewed, merged and validated, the default branch must not be used to produce a production or publicly distributed image.
 
+The non-destructive input regression checks for the proposed change have passed in an isolated test copy. A clean rootfs/full release build, generated-image credential inspection and fresh-target first-boot test remain outstanding; the change is not yet a production release gate pass.
+
 Requirements:
 
 - Require unique initial credentials at build time or use a secure first-boot enrollment flow.
