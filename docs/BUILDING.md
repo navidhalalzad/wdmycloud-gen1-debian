@@ -20,6 +20,14 @@ unset ROOTPW SMBPW
 
 For CI, inject both values through the CI secret store and ensure logs do not reveal them.
 
+Run the non-destructive credential-input regression checks before a release build:
+
+```sh
+bash tests/test-build-credentials.sh
+```
+
+The test uses a mock Docker executable; it checks shell syntax, missing-credential rejection, newline rejection, and that credentials are forwarded only to the rootfs stage without placing their values in Docker command arguments. It does not replace a full image build or a fresh-device installation test.
+
 Either use the
 build image's own Debian `qemu-user-static` (registration lasts until reboot; the second command removes it):
 
