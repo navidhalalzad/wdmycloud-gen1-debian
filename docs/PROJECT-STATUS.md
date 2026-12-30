@@ -46,6 +46,8 @@ The change ensures host keys are generated before sshd configuration validation.
 
 Security remediation: https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1
 
+The non-destructive credential-input regression checks have passed in an isolated test copy: shell syntax, missing-credential rejection, newline rejection and rootfs-only Docker environment forwarding. A clean image build, generated-image credential inspection and fresh-target installation test are still pending. See the security PR for current test evidence.
+
 The current default branch must be treated as containing a shared credential-provisioning weakness until the remediation is reviewed, tested and merged. Do not distribute or deploy images from the unremediated default branch on an untrusted or production network.
 
 The remediation requires unique build-supplied root and Samba credentials. A clean full build and a fresh-image credential test are still required. Keep secrets out of Git, logs and release artifacts.
