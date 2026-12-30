@@ -29,6 +29,7 @@ partition, see [RECOVERY.md](docs/RECOVERY.md) for the way back.
 - [BACKUP.md](docs/BACKUP.md): nightly rsync snapshots from a Linux client
 - [BUILDING.md](docs/BUILDING.md): reproducing every artifact with Docker
 - [KERNEL-7.4.md](docs/KERNEL-7.4.md): the experimental 7.4 kernel (never tested on hardware) and how to try it without touching the disk
+- [Documentation index](docs/README.md), [project status](docs/PROJECT-STATUS.md), [architecture](docs/ARCHITECTURE.md) and [security policy](docs/SECURITY.md)
 - [Architecture](docs/ARCHITECTURE.md), [project status](docs/PROJECT-STATUS.md) and [security/release policy](docs/SECURITY.md)
 
 ## Status
