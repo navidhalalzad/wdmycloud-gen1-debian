@@ -25,7 +25,7 @@ case "${1:-all}" in
 esac
 mkdir -p out work
 docker image inspect $IMAGE >/dev/null 2>&1 || docker build -t $IMAGE .
-run() { local n; n=$(basename "$1" .sh); docker run --rm --name "wdmycloud-build-$n" -v "$PWD":/work -w /work -e VERSION="$VERSION" -e KERNEL_SERIES="${KERNEL_SERIES:-6.18}" -e ROOTPW -e SMBPW "${@:2}" $IMAGE bash "$1"; }
+run() { local n; n=$(basename "$1" .sh); local env_args=(); if [ "$n" = build-rootfs ]; then env_args=(-e ROOTPW -e SMBPW); fi; docker run --rm --name "wdmycloud-build-$n" -v "$PWD":/work -w /work -e VERSION="$VERSION" -e KERNEL_SERIES="${KERNEL_SERIES:-6.18}" "${env_args[@]}" "${@:2}" $IMAGE bash "$1"; }
 stage() {
   case $1 in
     kernel)    run kernel/build-kernel.sh ;;
