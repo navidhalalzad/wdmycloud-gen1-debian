@@ -29,14 +29,15 @@ partition, see [RECOVERY.md](docs/RECOVERY.md) for the way back.
 - [BACKUP.md](docs/BACKUP.md): nightly rsync snapshots from a Linux client
 - [BUILDING.md](docs/BUILDING.md): reproducing every artifact with Docker
 - [KERNEL-7.4.md](docs/KERNEL-7.4.md): the experimental 7.4 kernel (never tested on hardware) and how to try it without touching the disk
+- [Architecture](docs/ARCHITECTURE.md), [project status](docs/PROJECT-STATUS.md) and [security/release policy](docs/SECURITY.md)
 
 ## Status
 
-The kernel, root filesystem recipe and services are what the author's own My Cloud runs (installed by hand, step by
-step, before this pipeline existed). The one-shot path through `install.sh` and the installer initramfs is built
-from the same pieces but has not been exercised on hardware yet; treat the first release as a candidate and keep
-[RECOVERY.md](docs/RECOVERY.md) at hand. The data partition is never written by the installer, only the 2 GB system
-array and the boot partitions.
+The one-shot path through `install.sh` and the installer initramfs has been exercised on one real WD My Cloud Gen1. It installed Debian 13 and the device booted from the new system while the data partition remained intact. The first boot exposed an SSH host-key ordering defect: HTTP and SMB were available, but SSH did not start. The defect was diagnosed and repaired manually on the running device; see the independent [hardware-validation report](https://github.com/navidhalalzad/wdmycloud-gen1-debian13-hardware-validation).
+
+The SSH source correction is tracked in [upstream PR #2](https://github.com/frebergguru/wdmycloud-gen1-debian/pull/2). A fresh image rebuilt with that correction and a clean first-boot/reboot regression test are still outstanding. The credential-provisioning remediation is tracked in [this repository's security PR #1](https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1); do not distribute images from the unremediated default branch.
+
+The data partition is not written by the installer, but the system RAID array and boot partitions are replaced. Recovery and backup instructions remain mandatory; see [RECOVERY.md](docs/RECOVERY.md).
 
 This tree adds to upstream v0.1 (none of it exercised on hardware yet either):
 
