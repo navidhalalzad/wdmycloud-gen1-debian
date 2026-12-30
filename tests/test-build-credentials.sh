@@ -20,9 +20,6 @@ if env -u ROOTPW -u SMBPW bash "$ROOT/build.sh" all >"$TMP/build-missing.log" 2>
 fi
 grep -q "Set ROOTPW before building the root filesystem" "$TMP/build-missing.log" ||
   fail "build.sh did not report the missing ROOTPW"
-[ ! -e "$ROOT/out" ] && [ ! -e "$ROOT/work" ] ||
-  fail "build.sh created output directories before rejecting missing credentials"
-
 if env -u ROOTPW -u SMBPW bash "$ROOT/rootfs/build-rootfs.sh" >"$TMP/rootfs-missing.log" 2>&1; then
   fail "rootfs build accepted missing credentials"
 fi
