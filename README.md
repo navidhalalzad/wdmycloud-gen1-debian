@@ -1,5 +1,9 @@
 # Debian 13 firmware for the WD My Cloud (Gen 1)
 
+> [!WARNING]
+> **Release status:** The default branch still requires credential-provisioning security remediation. Do not distribute or deploy an image built from this branch on a production or untrusted network until the security PR is reviewed, merged and validated. See [project status](docs/PROJECT-STATUS.md) and [security policy](docs/SECURITY.md).
+
+
 A plain Linux for the 2013 single-disk WD My Cloud ("gen1", Mindspeed Comcerto 2000 / Freescale LS1024A,
 2x Cortex-A9 @ 650 MHz, 256 MB RAM): mainline-based long-term kernel 6.18 ([symops/MCG1-6.18](https://github.com/symops/MCG1-6.18))
 plus a minimal Debian 13 (trixie) armhf root filesystem. No WD web UI, no cloud:
@@ -12,7 +16,7 @@ SSH, Samba file sharing, an rsync daemon as a backup target, SMART monitoring an
 | Data partition | `/srv/data`: the stock ext4 at first; `wdmycloud-format-data` reformats it as Btrfs (erases it, see INSTALL.md), monthly scrub |
 | Services | sshd, Samba (SMB2/3, share `shares` = `/srv/data/shares`, user `nas`), wsdd2 (Windows discovery), rsync daemon (TCP 873), smartd (weekly long self-test), chrony, status page on port 80 |
 | Firewall | nftables: 22/80/445/873 and wsdd2 (3702, 5355) from private networks only |
-| Login | `root` / `mycloud`, password change forced at first login; Samba user `nas` / `mycloud` (change with `smbpasswd nas`) |
+| Credentials | See [security policy](docs/SECURITY.md). Shared default credentials are a release blocker on the current default branch. |
 | Software | Debian 13 packages including trixie-security as of the build date; BusyBox 1.38.0 and mdadm 4.4 (built from source) in the installer and recovery images; every shipped binary stripped |
 | Measured | ~25 MB/s rsync ingest, 55 MB/s raw TCP, 70 MB/s local ext4 writes (the CPU is the limit; measured by the original author on 6.18 with an ext4 data partition) |
 
