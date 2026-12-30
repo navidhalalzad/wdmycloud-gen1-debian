@@ -24,7 +24,7 @@ On a Linux host on the same L2 segment (same switch, no VLAN in between), with D
 
 ```sh
 sudo ./recover.sh <iface> <nas-mac> <ip-to-give-the-nas> <this-host-ip> <dir with recovery + startup.sh>
-# e.g. sudo ./recover.sh eth0 00:90:a9:12:34:56 192.168.1.50 192.168.1.10 .
+sudo ./recover.sh <iface> <NAS_MAC> <NAS_IPV4> <HOST_IPV4> <directory-containing-recovery-and-startup.sh>
 ```
 
 The MAC is printed on the label under the box. The script starts dnsmasq (DHCP + TFTP) and sends the beacon
