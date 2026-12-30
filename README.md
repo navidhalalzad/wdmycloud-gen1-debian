@@ -12,7 +12,7 @@ SSH, Samba file sharing, an rsync daemon as a backup target, SMART monitoring an
 | Data partition | `/srv/data`: the stock ext4 at first; `wdmycloud-format-data` reformats it as Btrfs (erases it, see INSTALL.md), monthly scrub |
 | Services | sshd, Samba (SMB2/3, share `shares` = `/srv/data/shares`, user `nas`), wsdd2 (Windows discovery), rsync daemon (TCP 873), smartd (weekly long self-test), chrony, status page on port 80 |
 | Firewall | nftables: 22/80/445/873 and wsdd2 (3702, 5355) from private networks only |
-| Login | `root` / `mycloud`, password change forced at first login; Samba user `nas` / `mycloud` (change with `smbpasswd nas`) |
+| Credentials | Unique initial root and Samba passwords are supplied by the image builder; root password change is forced at first login. Rotate the Samba password after installation. |
 | Software | Debian 13 packages including trixie-security as of the build date; BusyBox 1.38.0 and mdadm 4.4 (built from source) in the installer and recovery images; every shipped binary stripped |
 | Measured | ~25 MB/s rsync ingest, 55 MB/s raw TCP, 70 MB/s local ext4 writes (the CPU is the limit; measured by the original author on 6.18 with an ext4 data partition) |
 

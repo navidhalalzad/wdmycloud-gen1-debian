@@ -4,7 +4,31 @@ Everything is built inside one Docker image (`Dockerfile`: Debian 13 with the AR
 qemu-user-static, u-boot-tools, curl). The Dockerfile runs `apt-get dist-upgrade`, so rebuild the image now and
 then to pick up updates: `docker pull debian:trixie && docker build --no-cache -t wdmycloud-build .`
 
-The host needs Docker and, for the root filesystem stage, qemu-user binfmt registration for ARM. Either use the
+The host needs Docker and, for the root filesystem stage, qemu-user binfmt registration for ARM.
+
+The root filesystem build requires two unique credentials. The root password is expired so it must be changed on first login; the Samba password is not automatically expired and must be rotated after installation. Do not use shared defaults, commit secrets, or print them in CI logs. The build orchestrator forwards the host environment variables to the container without placing their values in the Docker command line.
+
+For an interactive local build:
+
+```sh
+read -rsp "Initial root password: " ROOTPW; echo
+read -rsp "Initial Samba password: " SMBPW; echo
+export ROOTPW SMBPW
+./build.sh all
+unset ROOTPW SMBPW
+```
+
+For CI, inject both values through the CI secret store and ensure logs do not reveal them.
+
+Run the non-destructive credential-input regression checks before a release build:
+
+```sh
+bash tests/test-build-credentials.sh
+```
+
+The test uses a mock Docker executable; it checks shell syntax, missing-credential rejection, newline rejection, and that credentials are forwarded only to the rootfs stage without placing their values in Docker command arguments. It does not replace a full image build or a fresh-device installation test.
+
+Either use the
 build image's own Debian `qemu-user-static` (registration lasts until reboot; the second command removes it):
 
 ```sh
@@ -55,15 +79,14 @@ build machine and crashed it.
 
 ## Root filesystem
 
-`rootfs/build-rootfs.sh` is the whole recipe: package list, overlay, services, default password (`ROOTPW`,
-default `mycloud`, expired so the first login must change it), hostname (`HOSTNAME_`, default `wdmycloud`). SSH
+`rootfs/build-rootfs.sh` is the whole recipe: package list, overlay, services, build-supplied root and Samba credentials (`ROOTPW` and `SMBPW`), and hostname (`HOSTNAME_`, default `wdmycloud`). The script fails if either credential is missing or contains a newline. SSH
 host keys and `machine-id` are not in the image; they are generated on first boot. `/etc/wdmycloud-release`
 records the version.
 
 Packages whose dependencies have alternatives go in `APT_PKGS` in the script, not in `packages.txt`: debootstrap
 always takes the first alternative (wsdd2's `ksmbd-tools | samba` pulled in ksmbd-tools, which conflicts with
 samba). After debootstrap the script runs `apt-get dist-upgrade` against trixie-updates and trixie-security, so
-the image carries the security fixes of the build date. Samba user `nas` gets `SMBPW` (default `mycloud`). Before
+the image carries the security fixes of the build date. Samba user `nas` gets the unique build-supplied `SMBPW`; it is not automatically expired, so rotate it after installation. Before
 packing, every ELF that still has symbols or `.debug_*` sections is stripped and `tools/check-stripped.sh` must
 pass.
 

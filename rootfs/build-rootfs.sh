@@ -6,9 +6,12 @@ set -euo pipefail
 R=/work/work/rootfs
 IMG=/work/work/rootfs.img
 MD0_KIB=1999808                 # stock WD My Cloud gen1: md0 = sda1+sda2 RAID1, 1999808 KiB
-ROOTPW=${ROOTPW:-mycloud}
+: "${ROOTPW:?Set ROOTPW in the build environment to a unique initial root password}"
 HOSTNAME_=${HOSTNAME_:-wdmycloud}
-SMBPW=${SMBPW:-mycloud}          # Samba password of the "nas" user (change on the box with: smbpasswd nas)
+: "${SMBPW:?Set SMBPW in the build environment to a unique Samba password}"
+case "$ROOTPW$SMBPW" in
+  *$'\n'*|*$'\r'*) echo "ROOTPW and SMBPW must not contain newline characters" >&2; exit 1 ;;
+esac
 MIRROR=${MIRROR:-http://deb.debian.org/debian}
 APT_PKGS="wsdd2"              # installed with apt after debootstrap (dependency alternatives, see packages.txt)
 PKGS=$(grep -v '^#' /work/rootfs/packages.txt | grep -v '^$' | paste -sd, -)
@@ -50,8 +53,8 @@ mkdir -p "$R/lib/modules"; tar -C "$R/lib/modules" -xJf /work/out/modules.tar.xz
 # the overlay's ssh.service.d/hostkeys.conf runs ssh-keygen -A before sshd starts (sshd-keygen.service is enabled too)
 sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' "$R/etc/ssh/sshd_config"
 rm -f "$R"/etc/ssh/ssh_host_*
-# default password, change forced at first login
-echo "root:$ROOTPW" | chroot "$R" chpasswd
+# unique build-supplied password; change forced at first login
+printf 'root:%s\n' "$ROOTPW" | chroot "$R" chpasswd
 chroot "$R" chage -d 0 root
 # Samba user "nas": no Unix login, only SMB access to the [shares] share (see /etc/samba/smb.conf)
 chroot "$R" useradd -M -d /nonexistent -s /usr/sbin/nologin nas
