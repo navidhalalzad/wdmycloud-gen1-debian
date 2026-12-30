@@ -32,7 +32,7 @@ The related hardware-validation repository records a WD My Cloud Gen1 running De
 
 See: https://github.com/navidhalalzad/wdmycloud-gen1-debian13-hardware-validation
 
-The hardware-validation evidence is not a substitute for testing every artifact generated from the current revision of this firmware repository. In particular, a manual or repaired installation does not automatically validate the complete one-shot release installer.
+The one-shot installer and initramfs path was exercised on the reference device: Debian 13 was installed and booted, while the data partition remained intact. The first boot exposed an SSH host-key ordering defect; SSH was repaired manually and normal login was then validated. This is real end-to-end installation evidence for the tested revision, but it does not prove that a fresh image rebuilt with the SSH correction will pass first-boot and reboot regression tests. Nor does it validate every future artifact generated from the current repository revision.
 
 ## Open Pull Requests and Required Work
 
