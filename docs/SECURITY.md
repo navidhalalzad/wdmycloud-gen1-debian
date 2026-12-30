@@ -6,12 +6,9 @@
 
 The firmware image must not contain a repository-known shared root or Samba password.
 
-The security remediation is tracked in:
-https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1
+The credential remediation was merged into the default branch in security PR #1: https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1
 
-Until that change is reviewed, merged and validated, the default branch must not be used to produce a production or publicly distributed image.
-
-The non-destructive input regression checks for the proposed change have passed in an isolated test copy. A clean rootfs/full release build, generated-image credential inspection and fresh-target first-boot test remain outstanding; the change is not yet a production release gate pass.
+The non-destructive input regression test passed in an isolated test copy. A clean rootfs/full release build, generated-image credential inspection and fresh-target first-boot test remain outstanding. The change is implemented, but the firmware is not yet a production release.
 
 Requirements:
 
@@ -29,7 +26,7 @@ SSH host private keys must be generated uniquely on the target device. Never shi
 
 The first-boot sequence must generate host keys before validating and starting sshd. Preserve sshd configuration validation; do not bypass it.
 
-The proposed upstream correction is tracked at:
+The upstream correction is tracked at:
 https://github.com/frebergguru/wdmycloud-gen1-debian/pull/2
 
 A fresh-image first-boot test and a reboot test are required before release.
